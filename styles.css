@@ -1,0 +1,348 @@
+:root {
+    /* Note Colors: C=red, D=orange, E=yellow, F=green, G=blue, A=purple, B=pink */
+    --color-C: #FF4136;
+    --color-D: #FF851B;
+    --color-E: #FFDC00;
+    --color-F: #2ECC40;
+    --color-G: #0074D9;
+    --color-A: #B10DC9;
+    --color-B: #F012BE;
+    
+    --bg-color: #E0F7FA;
+    --text-color: #333;
+    --header-bg: #FFFFFF;
+    
+    --font-heading: 'Fredoka One', cursive;
+    --font-body: 'Nunito', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; 
+}
+
+#app-container {
+    width: 100%;
+    max-width: 1200px;
+    height: 95vh;
+    background: #FFFFFF;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Header & Controls */
+#controls-area {
+    background: var(--header-bg);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #eee;
+    height: 10%;
+}
+
+#controls-area h1 {
+    font-family: var(--font-heading);
+    color: #4CAF50;
+    font-size: 1.8rem;
+    margin: 0;
+}
+
+#profe-subtitle {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    color: #FF9800; /* Subtle elegant accent */
+    margin: -5px 0 0 0;
+}
+
+#language-selector {
+    display: flex;
+    background: #f0f0f0;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-right: 15px;
+}
+
+.lang-btn {
+    font-family: var(--font-heading);
+    padding: 8px 15px;
+    border: none;
+    background: transparent;
+    color: #888;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.lang-btn:hover {
+    background-color: #e0e0e0;
+}
+
+.lang-btn.active {
+    background-color: #4CAF50;
+    color: white;
+}
+
+#mode-selector {
+    display: flex;
+    gap: 15px;
+}
+
+.mode-btn {
+    font-family: var(--font-heading);
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    background-color: #f0f0f0;
+    color: #666;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.mode-btn:hover {
+    background-color: #e0e0e0;
+}
+
+.mode-btn.active {
+    background-color: #FF9800;
+    color: white;
+    box-shadow: 0 4px 10px rgba(255, 152, 0, 0.3);
+}
+
+.hidden {
+    display: none !important;
+}
+
+#notation-controls, #eval-controls {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #555;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#scale-select {
+    padding: 5px 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-family: var(--font-body);
+    font-size: 1rem;
+}
+
+/* Main Area */
+#main-area {
+    display: flex;
+    flex-direction: column;
+    height: 90%;
+}
+
+/* Staff Area */
+#staff-area {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="%23f0f0f0" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+    position: relative;
+    padding: 10px;
+}
+
+#staff-container {
+    width: 60%;
+    height: 80%;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.05);
+    position: relative;
+    border: 2px solid #e0e0e0;
+}
+
+.staff-click-zone {
+    fill: transparent;
+    cursor: pointer;
+}
+
+.staff-click-zone:hover {
+    fill: rgba(76, 175, 80, 0.1);
+}
+
+#eval-timer {
+    color: #FF4136;
+    margin-right: 15px;
+    font-weight: 900;
+}
+
+/* Fretboard Area */
+#fretboard-area {
+    flex: 1.5; 
+    background: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-shadow: inset 0 10px 20px rgba(0,0,0,0.3);
+}
+
+#fretboard-wrapper {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    border-radius: 10px;
+    border: 4px solid #111;
+    overflow: visible; /* To allow strings over nut */
+}
+
+#fretboard {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    /* 13 columns (Nut + 12 Frets) sized appropriately */
+    grid-template-columns: 3% 9% 9% 8.5% 8.5% 8% 8% 7.5% 7.5% 7% 7% 6.5% 6.5%;
+    grid-template-rows: repeat(4, 1fr);
+    position: relative;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.string-line {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(to bottom, #dcdcdc, #a0a0a0, #dcdcdc);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.5);
+    pointer-events: none;
+    z-index: 5;
+}
+
+.fret-inlay {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: #e0e0e0;
+    border-radius: 50%;
+    z-index: 2; /* Behind strings (z-index 5) and notes (z-index 10) */
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.3);
+    pointer-events: none;
+}
+
+.fret-cell {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 10;
+    border-right: 4px solid #b0b0b0; /* Metal fret line */
+}
+
+.fret-cell.nut {
+    border-right: 8px solid #888; /* Thicker nut line */
+}
+
+.fret-cell:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.note-marker {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: transparent; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: white;
+    opacity: 0;
+    transition: opacity 0.2s, transform 0.2s;
+    font-family: var(--font-heading);
+    pointer-events: none;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+    border: 2px solid white;
+}
+
+.fret-cell:hover .note-marker, .fret-cell.active .note-marker {
+    opacity: 1;
+}
+
+.note-marker.glow {
+    opacity: 1 !important;
+    transform: scale(1.6) !important;
+    box-shadow: 0 0 15px currentColor;
+    border-color: #FFDC00;
+    z-index: 20;
+}
+
+/* Modals */
+.modal {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    min-width: 400px;
+}
+
+.modal-content h2 {
+    font-family: var(--font-heading);
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.modal-content input {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+}
+
+.modal-content button {
+    font-family: var(--font-heading);
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.modal-content button:hover {
+    transform: scale(1.05);
+}
